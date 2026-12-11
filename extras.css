@@ -1,0 +1,94 @@
+/* extras.css — visual polish layered on top of styles.css.
+   Remove the <link> in index.html to turn all of it off. */
+
+/* Text selection */
+::selection { background: var(--teal); color: var(--bg); }
+
+/* Subtle paper grain over the whole page */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll progress bar under the nav */
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 60; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--navy), var(--teal)); }
+
+/* Soft floating colour blobs behind the hero */
+.hero { position: relative; isolation: isolate; }
+.hero::before, .hero::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: .45; pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.hero::before { width: 420px; height: 420px; right: -60px; top: 20px; background: #9fd6cf; }
+.hero::after { width: 340px; height: 340px; right: 220px; top: 220px; background: #b9c9de; animation-delay: -9s; }
+@keyframes drift { to { transform: translate(-60px, 40px) scale(1.12); } }
+
+/* Hero entrance: lines rise in one after another */
+.hero-copy > *, .hero .facts { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-copy > :nth-child(2) { animation-delay: .1s; }
+.hero-copy > :nth-child(3) { animation-delay: .22s; }
+.hero-copy > :nth-child(4) { animation-delay: .34s; }
+.hero .facts { animation-delay: .5s; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+/* Highlighter sweep under the italic hero phrase */
+.h1-sub em { background: linear-gradient(transparent 62%, rgb(31 122 114 / .18) 62%) no-repeat 0 0 / 0% 100%; animation: sweep 1s .9s ease forwards; }
+@keyframes sweep { to { background-size: 100% 100%; } }
+
+/* Nav links: animated underline */
+.nav nav a:not(.nav-cta) { position: relative; }
+.nav nav a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .25s; }
+.nav nav a:not(.nav-cta):hover::after, .nav nav a.active::after { transform: scaleX(1); transform-origin: left; }
+.nav nav a.active { color: var(--ink); }
+
+/* Buttons: arrow nudge + shadow */
+.btn { box-shadow: 0 0 0 rgb(20 32 46 / 0); }
+.btn:hover { box-shadow: 0 10px 24px -12px rgb(20 32 46 / .5); }
+
+/* Project card: lift + cursor spotlight */
+.project { position: relative; overflow: hidden; transition: transform .35s ease, box-shadow .35s ease; }
+.project::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(31 122 114 / .1), transparent 60%);
+}
+.project:hover { box-shadow: 0 30px 60px -30px rgb(20 32 46 / .35); }
+.project:hover::before { opacity: 1; }
+.project > * { position: relative; }
+
+/* Contribution list rows */
+.contrib li { transition: padding-left .25s, color .25s; }
+.contrib li:hover { padding-left: 36px; }
+.contrib li::before { transition: left .25s; }
+.contrib li:hover::before { left: 6px; }
+
+/* Code-window dots on the roles panel */
+.roles .mono::before { content: "● ● ●  "; letter-spacing: 2px; color: #3f5164; }
+
+/* Tags & skill items */
+.tags li { transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.tags li:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); transform: translateY(-2px); }
+.skill-col { transition: border-color .3s; }
+.skill-col:hover { border-color: var(--teal); }
+.skill-col li { transition: padding-left .2s, color .2s; }
+.skill-col li:hover { padding-left: 8px; color: var(--teal); }
+.courses li { transition: color .2s; }
+.courses li:hover { color: var(--ink); }
+
+/* Big section numbers fade in from the left */
+.label span { display: inline-block; transition: transform .6s ease; }
+.js .reveal:not(.in) .label span { transform: translateX(-12px); }
+
+/* Contact: faint grid pattern */
+.contact { position: relative; background-image:
+  linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px),
+  linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px);
+  background-size: 48px 48px; }
+
+@media (max-width: 860px) {
+  .hero::before { width: 260px; height: 260px; right: -80px; }
+  .hero::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *, .hero .facts, .hero::before, .hero::after { animation: none !important; }
+  .h1-sub em { background-size: 100% 100%; }
+}
