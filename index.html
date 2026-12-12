@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="extras.css">
   <link rel="stylesheet" href="3d.css">
+  <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +29,8 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="logo" href="#top" aria-label="Home">Jahid Jamal</a>
-      <nav aria-label="Main">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" aria-label="Main">
         <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="#skills">Skills</a>
@@ -43,7 +45,7 @@
       <div class="hero-grid">
       <div class="hero-copy">
       <p class="kicker"><span class="dot"></span>Open to software development &amp; IT internships</p>
-      <h1>Jahid Jamal<span class="h1-sub">builds the parts of the web<br>you don’t see — <em>and makes them work.</em></span></h1>
+      <h1>Jahid Jamal<span class="h1-sub">builds the parts of the web <br>you don’t see — <em>and makes them work.</em></span></h1>
       <p class="lead">Computer Science undergraduate at Herald College Kathmandu (University of Wolverhampton). I write backend code in PHP and MySQL, and I’ve shipped authentication, bookings and an AI chatbot in a team project.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#work">See my work</a>

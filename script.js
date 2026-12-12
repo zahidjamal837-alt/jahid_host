@@ -90,3 +90,17 @@ if (!reduceMotion && finePointer) {
 document.querySelectorAll('.flip').forEach((card) => {
   card.addEventListener('click', () => card.classList.toggle('flipped'));
 });
+
+// Mobile menu
+const toggle = document.querySelector('.nav-toggle');
+if (toggle) {
+  const setOpen = (open) => {
+    nav.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('nav-open')));
+  document.querySelectorAll('#site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+}

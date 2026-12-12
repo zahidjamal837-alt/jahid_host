@@ -1,0 +1,144 @@
+/* responsive.css — mobile & tablet layout. Loaded last so it wins. */
+
+/* Never allow sideways scrolling from blobs, orbits or chips */
+html, body { overflow-x: clip; }
+img, svg { max-width: 100%; }
+
+/* Flip cards size to their content instead of a fixed height */
+.flip { height: auto; min-height: 200px; }
+.flip-inner { display: grid; min-height: inherit; }
+.flip-front, .flip-back { position: relative; grid-area: 1 / 1; inset: auto; }
+
+/* Hamburger button (hidden on desktop) */
+.nav-toggle {
+  display: none; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; cursor: pointer;
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+}
+.nav-toggle span { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .25s, opacity .2s; }
+.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Tablet & phone ---------- */
+@media (max-width: 860px) {
+  .nav-toggle { display: flex; }
+  .nav-inner { height: 60px; }
+  html { scroll-padding-top: 68px; }
+
+  /* Dropdown menu panel */
+  .nav nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 24px 20px;
+    background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 20px 30px -20px rgb(20 32 46 / .3);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+  }
+  .nav-open nav { opacity: 1; visibility: visible; transform: none; }
+  .nav nav a:not(.nav-cta) { display: block; padding: 14px 0; font-size: 17px; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .nav nav a:not(.nav-cta)::after { display: none; }
+  .nav nav a.nav-cta { margin-top: 16px; padding: 13px 16px; text-align: center; font-size: 16px; }
+  .nav-open { border-color: var(--line); }
+
+  .hero { padding: 40px 0 48px; }
+  .hero-grid { gap: 8px; }
+  .kicker { margin-bottom: 24px; }
+  .facts { margin-top: 48px; }
+  .sub { margin-top: 44px; }
+  .contact { padding: 72px 0 80px; }
+  .contact-big { margin: 20px 0 36px; }
+
+  /* Hover-only effects shouldn't jump layout on touch */
+  .journey li:hover { transform: none; box-shadow: none; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .wrap { width: calc(100% - 32px); }
+  .nav nav { padding-inline: 16px; }
+
+  /* Hero */
+  .hero-grid h1 { font-size: clamp(44px, 13vw, 64px); }
+  .h1-sub { font-size: clamp(22px, 6.4vw, 28px); margin-top: 16px; }
+  .h1-sub br { display: none; }
+  .lead { font-size: 17px; margin-top: 22px; }
+  .kicker { font-size: 11px; letter-spacing: .04em; gap: 8px; }
+  .actions { margin-top: 28px; }
+  .actions .btn { flex: 1 1 100%; text-align: center; padding: 14px 20px; }
+
+  /* Smaller 3D scene that fits a phone */
+  .scene { height: 300px; margin-bottom: 0; }
+  .cube { --s: 110px; }
+  .face { border-radius: 14px; }
+  .face b { font-size: 32px; }
+  .face small { font-size: 9px; }
+  .orbit-1 { width: 210px; height: 210px; margin: -105px 0 0 -105px; }
+  .orbit-2 { width: 260px; height: 260px; margin: -130px 0 0 -130px; }
+  .floor { width: 180px; height: 180px; margin: -90px 0 0 -90px; transform: rotateX(90deg) translateZ(-120px); }
+  .chip { font-size: 10.5px; padding: 6px 10px; }
+  .chip-1 { left: 0; top: 6%; --z: 60px; }
+  .chip-2 { right: 0; top: 44%; --z: 90px; }
+  .chip-3 { left: 4%; bottom: 6%; --z: 50px; }
+  .hero::before { width: 200px; height: 200px; right: -60px; }
+
+  /* Facts: compact rows */
+  .facts { margin-top: 36px; }
+  .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .facts dd { font-size: 20px; margin: 0; text-align: right; }
+
+  /* Sections */
+  .section { padding: 52px 0; gap: 18px; }
+  h3 { font-size: 24px; }
+  .about-body .big { font-size: 22px; }
+  .sub { font-size: 21px; margin: 40px 0 16px; }
+  .hint { display: block; margin-top: 4px; }
+  .flip { min-height: 170px; }
+  .flip-front, .flip-back { padding: 20px; }
+  .flip-front b { font-size: 23px; }
+  .flip-back { font-size: 14.5px; }
+  .journey { padding-left: 32px; }
+  .journey li { padding: 12px 14px; }
+  .journey li::before { left: -32px; }
+  .journey::before { left: 11px; }
+  .seeking { padding: 20px; }
+
+  /* Project */
+  .project { border-radius: 16px; padding: 22px 18px; }
+  .project h3 { font-size: 38px; }
+  .project-tag { font-size: 16px; }
+  .project-grid { gap: 24px; margin-top: 24px; }
+  .contrib li { padding: 12px 0 12px 24px; font-size: 15px; }
+  .contrib li:hover { padding-left: 24px; }
+  .contrib li:hover::before { left: 0; }
+  .role { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .role small { text-align: left; }
+  .project .project-head, .project .roles, .project .tags { transform: none; }
+  .tags { margin-top: 24px; gap: 6px; }
+  .tags li { font-size: 12px; padding: 5px 10px; }
+
+  /* Skills & education */
+  .skills { gap: 16px; }
+  .edu-main { margin-bottom: 28px; }
+  .edu-main h3 { font-size: 28px; }
+  .courses { gap: 24px; }
+
+  /* Contact */
+  .contact { margin-top: 24px; padding: 56px 0 64px; }
+  .contact-big { font-size: clamp(40px, 12vw, 56px); }
+  .contact-links { grid-template-columns: 1fr; }
+  .contact-links a { padding: 18px 2px; font-size: 16px; word-break: break-word; gap: 12px; }
+
+  .footer .wrap { padding: 20px 0; text-align: center; align-items: center; }
+}
+
+/* Very small phones (≤360px) */
+@media (max-width: 360px) {
+  .chip-2 { display: none; }
+  .scene { height: 260px; }
+  .cube { --s: 96px; }
+  .orbit-2 { width: 230px; height: 230px; margin: -115px 0 0 -115px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav nav, .nav-toggle span { transition: none; }
+}
