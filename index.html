@@ -1,208 +1,621 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <script>document.documentElement.classList.add("js")</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jahid Jamal — Software Developer</title>
-  <meta name="description" content="Jahid Jamal — Computer Science undergraduate at Herald College Kathmandu (University of Wolverhampton), backend developer, seeking a software development or IT internship.">
-  <meta name="theme-color" content="#f4f1ea">
-  <link rel="canonical" href="https://jahidjamal.com.np/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jahidjamal.com.np/">
-  <meta property="og:title" content="Jahid Jamal — Software Developer">
-  <meta property="og:description" content="Computer Science undergraduate in Kathmandu. Backend development with PHP & MySQL. Open to internships.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b3a5c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f4f1ea'%3EJJ%3C/text%3E%3C/svg%3E">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jahid Jamal","url":"https://jahidjamal.com.np/","jobTitle":"Software Development Intern (seeking)","alumniOf":"Herald College Kathmandu","sameAs":["https://www.linkedin.com/in/jahid-jamal-dv/","https://github.com/zahidjamal837-alt"]}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="extras.css">
-  <link rel="stylesheet" href="3d.css">
-  <link rel="stylesheet" href="responsive.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portfolio</title>
+<meta name="claude:search" content="A cinematic 3D personal portfolio told as a short interactive film with sound. Visitors tap, swipe or press space to fly a camera through a mountain valley from dawn to night, stopping at a floating 3D object for each part: an introduction, project screens, a way of working and a contact beacon. Large serif captions sit low like film subtitles over a soft ambient score. Also known as a designer or developer portfolio, personal site, 3D résumé or interactive showreel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#07090c;--bone:#f1e9dc;--dim:#a9a395;--acc:#f2896b;--rule:rgba(241,233,220,.22);--display:"Libre Caslon Text",Georgia,serif;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:linear-gradient(#1b2233,#d98c6a);color:var(--bone);overflow:hidden;overscroll-behavior:none}
+body{font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+button,a{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--acc);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"></div>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="logo" href="#top" aria-label="Home">Jahid Jamal</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
-      <nav id="site-nav" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a class="nav-cta" href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#film{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+#grain{position:fixed;inset:-100px;pointer-events:none;opacity:.07;mix-blend-mode:overlay;animation:grain .6s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-40px,20px)}40%{transform:translate(30px,-35px)}60%{transform:translate(-20px,-15px)}80%{transform:translate(45px,30px)}}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.4s .8s}
+#hud.on{opacity:1}
+#hud::after{content:"";position:absolute;inset:auto 0 0;height:70%;background:linear-gradient(to top,rgba(5,6,9,.9),rgba(5,6,9,.55) 40%,rgba(5,6,9,0));z-index:-1}
+#hud::before{content:"";position:absolute;inset:0 0 auto;height:20%;background:linear-gradient(rgba(5,6,9,.45),rgba(5,6,9,0));z-index:-1}
+#clock{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:max(22px,env(safe-area-inset-left,0px))}
+#year{font:400 clamp(1.7rem,6vw,2.3rem)/1 var(--display);font-variant-numeric:lining-nums tabular-nums;text-shadow:0 0 18px rgba(0,0,0,.6)}
+#loc{margin-top:10px;font-size:.8rem;font-weight:500;color:var(--bone);opacity:.8;min-height:1.2em;transition:opacity .5s;text-shadow:0 0 10px rgba(0,0,0,.8)}
+#loc::before{content:"";display:block;width:20px;height:1px;background:var(--acc);margin-bottom:9px}
+#tr{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(12px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:6px;pointer-events:auto}
+#count{font-size:.8rem;color:var(--bone);opacity:.75;font-variant-numeric:tabular-nums}
+#mute{width:44px;height:44px;display:grid;place-items:center;opacity:.75}
+#mute:hover{opacity:1}
+#mute i{display:flex;gap:3px;align-items:center;height:14px}
+#mute b{display:block;width:1.5px;height:100%;background:var(--bone);animation:bar 1.3s ease-in-out infinite}
+#mute b:nth-child(2){animation-delay:-.4s}#mute b:nth-child(3){animation-delay:-.8s}#mute b:nth-child(4){animation-delay:-.2s}
+#mute.off b{animation:none;transform:scaleY(.15)}
+@keyframes bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+</style>
+<canvas id="gl" aria-label="A 3D mountain valley the portfolio flies through"></canvas>
+<div id="film"></div>
+<div id="grain"></div>
 
-  <main id="main">
-    <section class="hero wrap" id="top">
-      <div class="hero-grid">
-      <div class="hero-copy">
-      <p class="kicker"><span class="dot"></span>Open to software development &amp; IT internships</p>
-      <h1>Jahid Jamal<span class="h1-sub">builds the parts of the web <br>you don’t see — <em>and makes them work.</em></span></h1>
-      <p class="lead">Computer Science undergraduate at Herald College Kathmandu (University of Wolverhampton). I write backend code in PHP and MySQL, and I’ve shipped authentication, bookings and an AI chatbot in a team project.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#work">See my work</a>
-        <a class="btn" href="Jahid_Jamal_CV.pdf" download>Download CV</a>
-      </div>
-      </div>
-      <div class="scene" aria-hidden="true">
-        <div class="scene-tilt">
-          <div class="orbit orbit-1"><i></i></div>
-          <div class="orbit orbit-2"><i></i></div>
-          <div class="cube">
-            <div class="face f-front"><b>PHP</b><small>8.5 · server-side</small></div>
-            <div class="face f-back"><b>MySQL</b><small>data &amp; queries</small></div>
-            <div class="face f-right"><b>JS</b><small>HTML · CSS · JavaScript</small></div>
-            <div class="face f-left"><b>Git</b><small>team workflow</small></div>
-            <div class="face f-top"><b>AI</b><small>Groq API</small></div>
-            <div class="face f-bottom"><b>&lt;/&gt;</b><small>VS Code · XAMPP</small></div>
-          </div>
-          <div class="chip chip-1"><span class="k">SELECT</span> * FROM events;</div>
-          <div class="chip chip-2">role === <span class="s">'Organizer'</span></div>
-          <div class="chip chip-3">POST /api/bookings <span class="ok">201</span></div>
-          <div class="floor"></div>
-        </div>
-      </div>
-      </div>
-      <dl class="facts">
-        <div><dt>Credits gained</dt><dd>220</dd></div>
-        <div><dt>Based in</dt><dd>Kathmandu, NP</dd></div>
-        <div><dt>Focus</dt><dd>Backend &amp; data</dd></div>
-      </dl>
-    </section>
+<div id="hud">
+  <div id="clock"><div id="year">2026</div><div id="loc"></div></div>
+  <div id="tr"><span id="count"></span><button id="mute" type="button" aria-label="Sound on or off"><i><b></b><b></b><b></b><b></b></i></button></div>
+  <div id="cap"></div>
+</div>
 
-    <section class="section wrap reveal" id="about">
-      <h2 class="label"><span>01</span>About me</h2>
-      <div class="about-body">
-        <p class="big">I like turning a messy set of requirements into a system that behaves — clear data models, sensible access rules, and endpoints that do what they say.</p>
-        <p>I’m a Computer Science undergraduate at Herald College Kathmandu, studying for a University of Wolverhampton BSc, with 220 credits completed so far. My studies have taken me from first programs and object-oriented design through databases, full-stack development and cloud systems, to algorithms, concurrency, big data and artificial intelligence.</p>
-        <p>The most hands-on part so far was <strong>Eventify</strong>, a team project where I owned the backend: authentication, role-based access, event and booking logic, and the API endpoints the front end relies on. In our second sprint I integrated an AI chatbot using the Groq API, which got me hooked on connecting applications to AI services.</p>
+<style>
+#cap{position:absolute;inset:auto 0 0;padding:0 max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(22px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+#line{margin:0;font:400 clamp(1.45rem,5.4vw,2.7rem)/1.14 var(--display);max-width:20em;text-wrap:balance;text-shadow:0 1px 22px rgba(0,0,0,.6);min-height:1.14em}
+#line .w{display:inline-block;white-space:pre;opacity:0;transform:translateY(.3em);filter:blur(6px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1),filter .8s}
+#line .w.on{opacity:1;transform:none;filter:none}
+#line.out .w,#small.out{opacity:0!important;transition:opacity .4s!important;transition-delay:0s!important}
+#small{margin:0;font-size:clamp(.98rem,3.6vw,1.1rem);line-height:1.55;max-width:34em;opacity:0;transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1);text-shadow:0 0 14px rgba(0,0,0,.85);text-wrap:pretty}
+#small.on,#extra.on{opacity:.94}
+#extra{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;opacity:0;transition:opacity .9s;pointer-events:auto}
+#extra:empty{display:none}
+.tag{font-size:.8rem;color:var(--bone);opacity:.8;border:1px solid var(--rule);border-radius:99px;padding:4px 11px;background:rgba(5,6,9,.3)}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 20px;border:1px solid var(--acc);background:rgba(5,6,9,.35);text-decoration:none;font-size:.9rem;font-weight:500;transition:background .3s,color .3s}
+.go:hover{background:var(--acc);color:var(--ink)}
+.go::after{content:"";width:18px;height:1px;background:currentColor}
+.mail{font-size:.9rem;color:var(--dim)}
+#pips{display:flex;gap:7px;height:6px;align-items:center}
+#pips i{width:5px;height:5px;border-radius:50%;background:var(--bone);opacity:.28;transition:opacity .5s,background .5s}
+#pips i.on{opacity:1;background:var(--acc)}
+#nav{display:flex;align-items:center;gap:8px;pointer-events:auto;margin-left:-12px}
+#back{width:44px;height:44px;font-size:1.3rem;color:var(--dim)}
+#back:disabled{opacity:.2;cursor:default}
+#ticks{display:flex;gap:5px;align-items:center}
+#ticks button{width:18px;height:32px;position:relative}
+#ticks button::after{content:"";position:absolute;inset:50% 0 auto;height:1px;background:var(--bone);opacity:.25;transition:opacity .4s,background .4s}
+#ticks button.done::after{opacity:.6}
+#ticks button.cur::after{background:var(--acc);opacity:1;height:2px}
+#hint{margin-left:auto;font-size:.8rem;color:var(--dim);opacity:0;transition:opacity 1s;white-space:nowrap}
+#hint.on{opacity:.85}
+@media (min-width:800px){#cap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}#clock{left:48px;top:36px}#tr{right:36px;top:26px}}
+@media (max-width:420px){#ticks button{width:12px}#hint{display:none}}
+</style>
 
-        <h3 class="sub">A few things about me <span class="hint">— hover or tap a card</span></h3>
-        <div class="flips">
-          <button class="flip" type="button"><span class="flip-inner">
-            <span class="flip-front"><i>01</i><b>Backend first</b><small>Where I’m most at home</small></span>
-            <span class="flip-back">I enjoy the logic behind the screen — who can do what, how data is stored, and how an endpoint should respond. On Eventify that meant auth, RBAC, bookings and APIs.</span>
-          </span></button>
-          <button class="flip" type="button"><span class="flip-inner">
-            <span class="flip-front"><i>02</i><b>Team player</b><small>Sprints, Git &amp; shared code</small></span>
-            <span class="flip-back">Eventify was built in sprints as a group, with Git for shared code. I also took a dedicated module on Collaborative Development, so I know how to work in someone else’s codebase.</span>
-          </span></button>
-          <button class="flip" type="button"><span class="flip-inner">
-            <span class="flip-front"><i>03</i><b>Curious about AI</b><small>From theory to a working chatbot</small></span>
-            <span class="flip-back">I’ve studied AI and machine learning and intelligent systems — and put it into practice by wiring a Groq-powered chatbot into a real app to answer event questions.</span>
-          </span></button>
-          <button class="flip" type="button"><span class="flip-inner">
-            <span class="flip-front"><i>04</i><b>Broad foundations</b><small>Cloud, data &amp; 3D</small></span>
-            <span class="flip-back">Beyond the web I’ve covered cloud systems, big data, algorithms and concurrency, and even interactive 3D applications — which is partly why this site is in 3D.</span>
-          </span></button>
-        </div>
+<style>
+#title{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 28px) max(24px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(24px,env(safe-area-inset-left,0px));background:linear-gradient(to top,rgba(5,6,9,.94),rgba(5,6,9,.7) 35%,rgba(5,6,9,.1) 70%);transition:opacity 1.4s}
+#title.gone{opacity:0;pointer-events:none}
+#title .top{margin-bottom:auto;font-size:.85rem;color:var(--bone);opacity:.75}
+#title h1{font:400 clamp(2.8rem,12vw,6.6rem)/.98 var(--display);letter-spacing:-.02em;margin:0 0 .35em;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+#title h1 em{color:var(--acc)}
+#title .sub{font-size:clamp(1rem,3.8vw,1.18rem);max-width:26em;margin:0 0 2rem;opacity:.85}
+#prog{height:1px;background:var(--rule);max-width:24rem;position:relative}
+#bar{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc);transition:width .35s}
+#step{display:flex;justify-content:space-between;max-width:24rem;font-size:.8rem;color:var(--dim);margin-top:10px;font-variant-numeric:tabular-nums}
+#begin{margin-top:24px;align-self:flex-start;min-height:52px;padding:0 28px;border:1px solid var(--acc);background:rgba(5,6,9,.4);font-size:.95rem;font-weight:500;display:flex;align-items:center;gap:14px;transition:background .3s,color .3s,opacity .6s}
+#begin:disabled{opacity:.3;cursor:default}
+#begin:not(:disabled):hover{background:var(--acc);color:var(--ink)}
+#begin::after{content:"";width:22px;height:1px;background:currentColor}
+#title .note{margin-top:16px;font-size:.8rem;color:var(--dim)}
+@media (min-aspect-ratio:1/1){#title{background:linear-gradient(to right,rgba(5,6,9,.88),rgba(5,6,9,.5) 40%,rgba(5,6,9,0) 75%),linear-gradient(to top,rgba(5,6,9,.7),rgba(5,6,9,0) 50%)}}
+@media (min-width:800px){#title{padding-left:48px;padding-bottom:64px}}
+</style>
+<div id="title">
+  <div class="top">Portfolio · Kathmandu</div>
+  <h1 id="tName">Your <em>Name</em></h1>
+  <p class="sub" id="tSub">Designer and developer. A short film about the things I have made and how I make them.</p>
+  <div id="prog"><div id="bar"></div></div>
+  <div id="step"><span id="stepName">Starting</span><span id="stepPct">0%</span></div>
+  <button id="begin" type="button" disabled>Begin</button>
+  <div class="note">Best with sound on. Tap or press space to move on. Drag to look around.</div>
+</div>
 
-        <h3 class="sub">My journey so far</h3>
-        <ol class="journey">
-          <li><b>Started BSc Computer Science</b><span>Herald College Kathmandu, awarded by the University of Wolverhampton.</span></li>
-          <li><b>Built the foundations</b><span>Programming and problem solving, then object-oriented programming and design.</span></li>
-          <li><b>Moved to the full stack</b><span>Internet software architecture, databases and full-stack development.</span></li>
-          <li><b>Shipped Eventify’s backend</b><span>PHP 8.5 and MySQL: authentication, three user roles, events, bookings and APIs.</span></li>
-          <li><b>Added AI in Sprint 2</b><span>Integrated an AI chatbot through the Groq API for event-related questions.</span></li>
-          <li class="now"><b>Now: looking for an internship</b><span>220 credits in, ready to learn from a real team and contribute to real products.</span></li>
-        </ol>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ======= Your content. Edit these and the page rebuilds itself. ======= */
+const ME = { first: 'Jahid', last: 'Jamal', role: 'Computer Science student and backend developer', place: 'Kathmandu, Nepal' };
+const GH = 'https://github.com/zahidjamal837-alt';
+const SCENES = [
+  { art: 'intro', year: 'Hello', loc: ME.place, beats: [
+    { h: `I’m ${ME.first} ${ME.last}. I build the part of the web you don’t see.`, p: 'A Computer Science undergraduate at Herald College Kathmandu, studying for a University of Wolverhampton degree, with 220 credits gained so far.' },
+    { h: 'Right now I’m looking for an internship.', p: 'An IT or software development role where I can learn from a real team and work on things people use. Backend is where I’m most at home.' } ] },
+  { art: 'browser', name: 'Eventify', year: 'Eventify', loc: 'Group project · Backend developer', tags: ['PHP 8.5', 'MySQL', 'REST endpoints', 'Git'], beats: [
+    { h: 'Eventify, an event management system.', p: 'In a group project I was the backend developer. I wrote the server side in PHP 8.5 and MySQL: events, bookings, database access and the API endpoints the front end calls.' },
+    { h: 'Three kinds of user, one app.', p: 'I built sign-in and role-based access control, so Admins, Organizers and Attendees each get the actions that belong to them, and nothing else.' } ] },
+  { art: 'phone', name: 'Eventify assistant', year: 'Sprint 2', loc: 'AI chatbot · Groq API', tags: ['Groq API', 'JavaScript', 'PHP'], beats: [
+    { h: 'In Sprint 2, I gave Eventify a chatbot.', p: 'I integrated an AI-powered assistant through the Groq API, so users can ask event-related questions in plain language instead of digging through pages.' },
+    { h: 'The finished app did it all.', p: 'Sign-in, creating and managing events, booking, and the AI chatbot, working together in one functional application built with XAMPP, VS Code and Git.' } ] },
+  { art: 'poster', name: 'Cinematic 3D Portfolio', year: 'Three.js', loc: 'Personal project · Front end', link: GH + '/jahid_host', tags: ['Three.js', 'JavaScript', 'CSS'], beats: [
+    { h: 'I like the front end too, especially in 3D.', p: 'My own portfolio site, built by hand: animated Three.js geometry, moving particles, scroll-linked depth and parallax, 3D tilting project cards and responsive mobile navigation.' },
+    { h: 'And a switch for people who want less motion.', p: 'A motion toggle turns the animation down, because a site should be comfortable for everyone who visits it.' } ] },
+  { art: 'dash', name: 'routes/web.php', year: 'Laravel', loc: 'Coursework · 6CS056 workshops', link: 'https://github.com/jahidjamal/6CS056-Workshop', tags: ['Laravel', 'PHP', 'Composer', 'Vite'], beats: [
+    { h: 'Learning to build with a framework.', p: 'A Laravel application from my 6CS056 workshops, with routes, database migrations and tests, managed with Composer and built with Vite.' } ] },
+  { art: 'blocks', year: 'Skills', loc: 'What I work with', labels: ['Backend', 'Web', 'AI'], beats: [
+    { h: 'Backend and data: PHP 8.5 and MySQL.', p: 'On the web side, HTML, CSS and JavaScript. Every day I use Git, XAMPP and VS Code, and I have wired AI into apps through the Groq API.' },
+    { h: 'My degree goes wide.', p: 'Object-oriented design, full stack and collaborative development, algorithms and concurrency, databases, cloud systems, big data, machine learning, intelligent systems and interactive 3D applications.' } ] },
+  { art: 'beacon', year: 'Next', loc: 'Get in touch', beats: [
+    { h: 'Need an intern who ships? Let’s talk.', p: 'I’m open to IT and software development internships. Email is the quickest way to reach me.' } ],
+    contact: { email: 'zahidjamal837@gmail.com', links: [['Email me', 'mailto:zahidjamal837@gmail.com'], ['LinkedIn', 'https://linkedin.com/in/jahid-jamal-dv'], ['GitHub', GH], ['CV', 'Jahid_Jamal_CV.pdf']] } }
+];
+/* ===================================================================== */
 
-        <div class="seeking">
-          <p class="meta">What I’m looking for</p>
-          <p>A <strong>software development or IT internship</strong> where I can grow as a developer — ideally working on backend, data or AI-connected features, with people I can learn from.</p>
-        </div>
-      </div>
-    </section>
+const $ = s => document.querySelector(s), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => { t = clamp(t, 0, 1); return t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2; };
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 620;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const SERIF = '"Libre Caslon Text",Georgia,serif', SANS = '"Instrument Sans",Arial,sans-serif', ACC = '#f2896b';
 
-    <section class="section wrap reveal" id="work">
-      <h2 class="label"><span>02</span>Selected work</h2>
-      <article class="project" data-tilt>
-        <div class="project-head">
-          <p class="meta">Group project · Backend Developer</p>
-          <h3>Eventify</h3>
-          <p class="project-tag">An event management web app with role-based access, bookings and an AI assistant.</p>
-        </div>
-        <div class="project-grid">
-          <ul class="contrib">
-            <li><b>Server-side</b> functionality in PHP 8.5 with a MySQL database.</li>
-            <li><b>Authentication &amp; RBAC</b> for three roles: Admin, Organizer and Attendee.</li>
-            <li><b>Event management &amp; booking</b> — database interaction and API endpoints behind the app’s core features.</li>
-            <li><b>AI chatbot (Sprint 2)</b> — integrated the Groq API to answer event-related questions.</li>
-          </ul>
-          <div class="roles" aria-label="Roles in Eventify">
-            <p class="mono">roles.php</p>
-            <div class="role"><span>Admin</span><small>manage users &amp; platform</small></div>
-            <div class="role"><span>Organizer</span><small>create &amp; run events</small></div>
-            <div class="role"><span>Attendee</span><small>browse &amp; book</small></div>
-          </div>
-        </div>
-        <ul class="tags">
-          <li>PHP 8.5</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Groq API</li><li>XAMPP</li><li>Git</li>
-        </ul>
-      </article>
-    </section>
+document.title = `${ME.first} ${ME.last} · Portfolio`;
+$('#tName').innerHTML = `${esc(ME.first)} <em>${esc(ME.last)}</em>`;
+$('#tSub').textContent = `${ME.role}. Tap or press space to fly through what I’ve built.`;
 
-    <section class="section wrap reveal" id="skills">
-      <h2 class="label"><span>03</span>Skills</h2>
-      <div class="skills">
-        <div class="skill-col" data-tilt><h3>Backend &amp; data</h3><ul><li>PHP 8.5</li><li>MySQL</li></ul></div>
-        <div class="skill-col" data-tilt><h3>Web</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
-        <div class="skill-col" data-tilt><h3>Tools &amp; integration</h3><ul><li>Git</li><li>XAMPP</li><li>VS Code</li><li>Groq API</li></ul></div>
-      </div>
-    </section>
+/* ---------- film grain ---------- */
+{ const c = document.createElement('canvas'); c.width = c.height = 200; const g = c.getContext('2d'), d = g.createImageData(200, 200);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0); $('#grain').style.backgroundImage = `url(${c.toDataURL()})`; }
 
-    <section class="section wrap reveal" id="education">
-      <h2 class="label"><span>04</span>Education</h2>
-      <div class="edu">
-        <div class="edu-main">
-          <p class="meta">In progress · 220 credits gained</p>
-          <h3>BSc Computer Science</h3>
-          <p>Herald College Kathmandu<br><span class="muted">Awarding institution: University of Wolverhampton</span></p>
-        </div>
-        <div class="courses">
-          <div>
-            <h4>Software development</h4>
-            <ul><li>Introductory Programming &amp; Problem Solving</li><li>Introduction to Object-Oriented Programming</li><li>Object-Oriented Design &amp; Programming</li><li>Full Stack Development</li><li>Collaborative Development</li></ul>
-          </div>
-          <div>
-            <h4>Data, algorithms &amp; cloud</h4>
-            <ul><li>Algorithms &amp; Concurrency</li><li>Internet Software Architecture &amp; Databases</li><li>Cloud Systems</li><li>Big Data</li></ul>
-          </div>
-          <div>
-            <h4>AI &amp; applications</h4>
-            <ul><li>Concepts &amp; Technologies of AI</li><li>Artificial Intelligence &amp; Machine Learning</li><li>Intelligent Systems</li><li>Interactive 3D Applications</li></ul>
-          </div>
-        </div>
-      </div>
-    </section>
+/* ---------- sound: an ambient score and effects, all generated ---------- */
+const AU = (() => {
+  let ctx, master, out, verb, noise, pad = null, muted = false;
+  try { muted = localStorage.getItem('pf-muted') === '1'; } catch (e) {}
+  const CH = [[146.8, 220, 329.6, 370], [123.5, 185, 293.7, 440], [98, 146.8, 246.9, 370], [164.8, 246.9, 293.7, 392], [110, 164.8, 277.2, 329.6], [92.5, 138.6, 220, 329.6], [73.4, 110, 185, 293.7]];
+  const PENT = [587.3, 659.3, 740, 880, 987.8, 1174.7, 1318.5];
+  const now = () => ctx.currentTime;
+  function env(g, t, peak, a, d) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(peak, .0002), t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); }
+  function wet(node, amt) { const s = ctx.createGain(); s.gain.value = amt; node.connect(s); s.connect(verb); }
+  function init() {
+    if (ctx) { ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC(); out = ctx.createGain(); out.gain.value = muted ? 0 : 1; out.connect(ctx.destination);
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4; comp.connect(out);
+    master = ctx.createGain(); master.gain.value = .9; master.connect(comp);
+    const len = ctx.sampleRate * 3.4, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3; }
+    verb = ctx.createConvolver(); verb.buffer = ir; const vg = ctx.createGain(); vg.gain.value = .55; verb.connect(vg); vg.connect(master);
+    noise = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate); { const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    // wind that breathes
+    const src = ctx.createBufferSource(); src.buffer = noise; src.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 480; bp.Q.value = .8;
+    const wind = ctx.createGain(); wind.gain.value = 0; src.connect(bp); bp.connect(wind); wind.connect(master); src.start();
+    const lfo = (f, d, p) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.value = d; o.connect(g); g.connect(p); o.start(); };
+    lfo(.07, 260, bp.frequency); lfo(.11, .012, wind.gain);
+    wind.gain.setTargetAtTime(.03, now(), 2);
+  }
+  const S = {
+    init, get ready() { return !!ctx; },
+    chord(i) {
+      if (!ctx) return; const t = now();
+      if (pad) { const old = pad; old.g.gain.cancelScheduledValues(t); old.g.gain.setTargetAtTime(0, t, .9); setTimeout(() => old.oscs.forEach(o => { try { o.stop(); } catch (e) {} }), 6000); }
+      const g = ctx.createGain(); g.gain.value = 0; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 850; lp.Q.value = .5;
+      lp.connect(g); g.connect(master); wet(g, .8); const oscs = [];
+      CH[i % CH.length].forEach((f, j) => { for (const det of [-7, 7]) { const o = ctx.createOscillator(); o.type = j < 2 ? 'sawtooth' : 'triangle'; o.frequency.value = f; o.detune.value = det; const og = ctx.createGain(); og.gain.value = j < 2 ? .045 : .085; o.connect(og); og.connect(lp); o.start(); oscs.push(o); } });
+      const lf = ctx.createOscillator(), lg = ctx.createGain(); lf.frequency.value = .06; lg.gain.value = 320; lf.connect(lg); lg.connect(lp.frequency); lf.start(); oscs.push(lf);
+      g.gain.setTargetAtTime(.32, t, 1.3); pad = { g, oscs };
+    },
+    bell(f, vol, when) {
+      if (!ctx) return; const t = now() + (when || 0);
+      for (const [m, v, d] of [[1, 1, 2.8], [2.76, .38, 1.5], [5.4, .16, .7]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * m; env(g, t, vol * v, .005, d); o.connect(g); g.connect(master); wet(g, .9); o.start(t); o.stop(t + d + .1); }
+    },
+    chime(i) { S.bell(PENT[i % PENT.length], .06); S.bell(PENT[(i + 2) % PENT.length], .03, .14); },
+    whoosh() {
+      if (!ctx) return; const t = now(), s = ctx.createBufferSource(); s.buffer = noise; s.loop = true;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.3; f.frequency.setValueAtTime(280, t); f.frequency.exponentialRampToValueAtTime(2200, t + .9); f.frequency.exponentialRampToValueAtTime(320, t + 2.2);
+      const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.2, t + .8); g.gain.exponentialRampToValueAtTime(.0001, t + 2.3);
+      s.connect(f); f.connect(g); let n = g;
+      if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.setValueAtTime(-.8, t); p.pan.linearRampToValueAtTime(.8, t + 2.2); g.connect(p); n = p; }
+      n.connect(master); wet(n, .5); s.start(t, Math.random() * 2); s.stop(t + 2.5);
+    },
+    boom() {
+      if (!ctx) return; const t = now(), o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(78, t); o.frequency.exponentialRampToValueAtTime(34, t + 1.4); env(g, t, .45, .01, 1.6); o.connect(g); g.connect(master); wet(g, .6); o.start(t); o.stop(t + 1.8);
+    },
+    tick() { if (!ctx || ctx.state !== 'running') return; const t = now(), o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 2400; env(g, t, .02, .002, .04); o.connect(g); g.connect(master); o.start(t); o.stop(t + .08); },
+    sparkle() { for (let i = 0; i < 5; i++) S.bell(PENT[(i * 2) % PENT.length] * 2, .018, i * .11); },
+    mute(m) { muted = m; try { localStorage.setItem('pf-muted', m ? '1' : '0'); } catch (e) {} if (ctx) out.gain.setTargetAtTime(m ? 0 : 1, now(), .08); },
+    get muted() { return muted; },
+    suspend(s) { if (ctx) s ? ctx.suspend() : ctx.resume(); }
+  };
+  return S;
+})();
+$('#mute').classList.toggle('off', AU.muted);
 
-    <section class="contact reveal" id="contact">
-      <div class="wrap">
-        <div class="ring" aria-hidden="true"><div class="ring-inner"><span style="--i:0">PHP</span><span style="--i:1">MySQL</span><span style="--i:2">APIs</span><span style="--i:3">AUTH</span><span style="--i:4">RBAC</span><span style="--i:5">GROQ</span><span style="--i:6">AI</span><span style="--i:7">GIT</span><span style="--i:8">JS</span><span style="--i:9">CLOUD</span><span style="--i:10">DATA</span><span style="--i:11">3D</span></div></div>
-        <h2 class="label label-light"><span>05</span>Contact</h2>
-        <p class="contact-big">Hiring an intern?<br><em>Let’s talk.</em></p>
-        <div class="contact-links">
-          <a href="mailto:zahidjamal837@gmail.com">zahidjamal837@gmail.com <span aria-hidden="true">→</span></a>
-          <a href="https://www.linkedin.com/in/jahid-jamal-dv/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/zahidjamal837-alt" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="Jahid_Jamal_CV.pdf" download>CV (PDF) <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
+/* ---------- the land ---------- */
+const hash = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
+function vnoise(x, z) {
+  const i = Math.floor(x), j = Math.floor(z), fx = x - i, fz = z - j, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz);
+  return lerp(lerp(hash(i, j), hash(i + 1, j), u), lerp(hash(i, j + 1), hash(i + 1, j + 1), u), v);
+}
+function fbm(x, z) { let s = 0, a = .5; for (let k = 0; k < 5; k++) { s += a * vnoise(x, z); x = x * 2.03 + 17; z = z * 2.03 + 9; a *= .5; } return s / .97; }
+function ridged(x, z) { let s = 0, a = .5; for (let k = 0; k < 5; k++) { const r = 1 - Math.abs(2 * vnoise(x, z) - 1); s += a * r * r; x = x * 2.1 + 5; z = z * 2.1 + 3; a *= .5; } return s; }
+const path = x => Math.sin(x * .012) * 30 + Math.sin(x * .031) * 8;
+function H(x, z) {
+  const d = Math.abs(z - path(x)), valley = smooth(14, 120, d);
+  return (fbm(x * .012, z * .012) * 10 - 3) * (.4 + .6 * valley) + ridged(x * .006, z * .006) * 120 * valley * valley - (1 - smooth(0, 15, d)) * 4;
+}
+const WATER = -1.2;
 
-  <footer class="footer">
-    <div class="wrap"><p>© <span id="year">2026</span> Jahid Jamal · Kathmandu, Nepal</p><a href="#top">Back to top ↑</a></div>
-  </footer>
+let renderer, GL = true;
+try { renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { GL = false; }
+const T = THREE, V3 = (x, y, z) => new T.Vector3(x, y, z);
+const scene = new T.Scene(), camera = new T.PerspectiveCamera(50, 1, .5, 4000);
+scene.fog = new T.Fog(0xd98c6a, 80, 700);
+if (GL) renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOBILE ? 1.5 : 1.75));
 
-  <script src="script.js"></script>
+/* light and weather for each scene: dawn → day → golden hour → dusk → night */
+const LOOK = [
+  { top: '#1b2233', hor: '#d98c6a', sun: '#ffd2a8', el: .07, sunI: 1.1, hemi: .55, stars: .25, fly: .5, far: 640 },
+  { top: '#2c4664', hor: '#e8b48d', sun: '#fff0d6', el: .26, sunI: 1.35, hemi: .7, stars: 0, fly: .15, far: 720 },
+  { top: '#3b6f92', hor: '#cfe0e0', sun: '#ffffff', el: .62, sunI: 1.45, hemi: .85, stars: 0, fly: .1, far: 760 },
+  { top: '#3d5c86', hor: '#f2c79a', sun: '#fff2d8', el: .34, sunI: 1.3, hemi: .72, stars: 0, fly: .2, far: 720 },
+  { top: '#2a2c4a', hor: '#f0906a', sun: '#ffc08a', el: .12, sunI: 1.25, hemi: .55, stars: .08, fly: .5, far: 640 },
+  { top: '#17182e', hor: '#b45f5e', sun: '#ff9a72', el: .03, sunI: .75, hemi: .4, stars: .5, fly: .9, far: 560 },
+  { top: '#05070f', hor: '#1d2340', sun: '#c9d4ff', el: .5, sunI: .45, hemi: .28, stars: 1, fly: 1, far: 520 }
+].map(l => ({ ...l, top: new T.Color(l.top), hor: new T.Color(l.hor), sun: new T.Color(l.sun) }));
+const look = { top: new T.Color(), hor: new T.Color(), sun: new T.Color(), el: 0, sunI: 1, hemi: .6, stars: 0, fly: 0, far: 700 };
+const sunDir = V3(1, .2, 0);
+
+const sky = new T.Mesh(new T.SphereGeometry(1500, 32, 16), new T.ShaderMaterial({
+  side: T.BackSide, depthWrite: false, fog: false,
+  uniforms: { top: { value: look.top }, hor: { value: look.hor }, sun: { value: look.sun }, dir: { value: sunDir }, night: { value: 0 } },
+  vertexShader: `varying vec3 vD; void main(){ vD=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec3 vD; uniform vec3 top,hor,sun,dir; uniform float night;
+    void main(){ float h=max(vD.y,0.); vec3 c=mix(hor,top,pow(h,.5)); if(vD.y<0.) c=hor*.8;
+      float d=max(dot(vD,normalize(dir)),0.);
+      c+=sun*(pow(d,6.)*.22+pow(d,60.)*.35)*(1.-night*.6);
+      c=mix(c,sun*1.15,smoothstep(.9986,.9993,d));
+      gl_FragColor=vec4(c,1.); }`
+}));
+sky.renderOrder = -2; scene.add(sky);
+
+const stars = (() => {
+  const n = 1800, p = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const u = Math.random() * 6.283, v = Math.acos(Math.random() * .95); p.set([Math.sin(v) * Math.cos(u) * 1200, Math.cos(v) * 1200, Math.sin(v) * Math.sin(u) * 1200], i * 3); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
+  const m = new T.Points(g, new T.PointsMaterial({ color: 0xeef2ff, size: 1.7, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }));
+  m.renderOrder = -1; scene.add(m); return m;
+})();
+
+const hemi = new T.HemisphereLight(0xffffff, 0x2a2230, .6); scene.add(hemi);
+const sunL = new T.DirectionalLight(0xffffff, 1.2); scene.add(sunL, sunL.target);
+const glow = new T.PointLight(0xf2896b, 1.4, 60, 1.6); scene.add(glow);
+
+function buildTerrain() {
+  const SZ = 1000, SEG = MOBILE ? 170 : 240, g = new T.PlaneGeometry(SZ, SZ, SEG, SEG); g.rotateX(-Math.PI / 2);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setY(i, H(pos.getX(i), pos.getZ(i)));
+  g.computeVertexNormals();
+  const nrm = g.attributes.normal, col = new Float32Array(pos.count * 3), c = new T.Color();
+  const sand = new T.Color('#5a4c3c'), grass = new T.Color('#3d4a2c'), moss = new T.Color('#2c3a26'), rock = new T.Color('#5d5650'), dark = new T.Color('#3b3640'), snow = new T.Color('#e9edf2');
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i), h = pos.getY(i), ny = nrm.getY(i), r = hash(x * .37, z * .41);
+    if (h < .2) c.copy(sand);
+    else c.copy(grass).lerp(moss, r);
+    c.lerp(rock, smooth(.92, .72, ny) * .9 + smooth(18, 40, h) * .6);
+    c.lerp(dark, smooth(40, 80, h) * .4);
+    c.lerp(snow, smooth(62 + r * 14, 82, h) * smooth(.55, .8, ny));
+    c.multiplyScalar(.9 + r * .2); col.set([c.r, c.g, c.b], i * 3);
+  }
+  g.setAttribute('color', new T.BufferAttribute(col, 3));
+  scene.add(new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .95 })));
+  const w = new T.Mesh(new T.PlaneGeometry(SZ, SZ), new T.MeshStandardMaterial({ color: 0x24323d, roughness: .18, metalness: .55, transparent: true, opacity: .9 }));
+  w.rotation.x = -Math.PI / 2; w.position.y = WATER; scene.add(w); return w;
+}
+let water;
+function buildTrees() {
+  const n = MOBILE ? 1300 : 2600, m = new T.InstancedMesh(new T.ConeGeometry(1.4, 5, 5).translate(0, 2.5, 0), new T.MeshStandardMaterial({ flatShading: true, roughness: 1 }), n);
+  const M = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color(); let k = 0;
+  for (let tries = 0; tries < n * 8 && k < n; tries++) {
+    const x = (Math.random() - .5) * 900, z = (Math.random() - .5) * 900, h = H(x, z), d = Math.abs(z - path(x));
+    if (h < .6 || h > 42 || d < 9) continue;
+    const slope = Math.hypot(H(x + 2, z) - h, H(x, z + 2) - h) / 2; if (slope > .55) continue;
+    const s = .7 + Math.random() * 1.1; q.setFromAxisAngle(V3(0, 1, 0), Math.random() * 6.3);
+    M.compose(V3(x, h - .3, z), q, V3(s, s * (.8 + Math.random() * .6), s)); m.setMatrixAt(k, M);
+    m.setColorAt(k, c.setHSL(.28 + Math.random() * .08, .35, .14 + Math.random() * .08)); k++;
+  }
+  m.count = k; scene.add(m);
+}
+const motes = (() => {
+  const n = MOBILE ? 380 : 700, p = new Float32Array(n * 3), base = [];
+  for (let i = 0; i < n; i++) { const x = -260 + Math.random() * 520, z = path(x) + (Math.random() - .5) * 120; base.push([x, Math.max(H(x, z), WATER) + 1 + Math.random() * 18, z, Math.random() * 6.3]); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,230,200,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+  const pts = new T.Points(g, new T.PointsMaterial({ size: 1.6, map: new T.CanvasTexture(c), transparent: true, depthWrite: false, blending: T.AdditiveBlending, color: 0xffd9a0 }));
+  scene.add(pts); return { pts, base, p };
+})();
+
+/* ---------- 3D objects, one per scene ---------- */
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; }
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+const basic = t => new T.MeshBasicMaterial({ map: t, toneMapped: false });
+const body = col => new T.MeshStandardMaterial({ color: col || 0x16181d, roughness: .35, metalness: .6 });
+function device(w, h, d, r, tex) {
+  const g = new T.Group(), s = new T.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  const b = new T.Mesh(new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: .12, bevelThickness: .12, bevelSegments: 3, curveSegments: 8 }), body()); b.position.z = -d; g.add(b);
+  const scr = new T.Mesh(new T.PlaneGeometry(w - .5, h - .5), basic(tex)); scr.position.z = .14; g.add(scr);
+  return g;
+}
+const ART = {
+  intro() {
+    const g = new T.Group();
+    const r1 = new T.Mesh(new T.TorusGeometry(7, .16, 12, 140), new T.MeshBasicMaterial({ color: ACC, toneMapped: false })); g.add(r1);
+    const r2 = new T.Mesh(new T.TorusGeometry(8.6, .06, 8, 140), new T.MeshBasicMaterial({ color: 0xf1e9dc, transparent: true, opacity: .55 })); g.add(r2);
+    const gem = new T.Mesh(new T.IcosahedronGeometry(3.2, 1), new T.MeshStandardMaterial({ color: 0xf1e9dc, flatShading: true, roughness: .3, metalness: .35, emissive: 0x3a2018 })); g.add(gem);
+    const wire = new T.Mesh(new T.IcosahedronGeometry(4.1, 1), new T.MeshBasicMaterial({ color: ACC, wireframe: true, transparent: true, opacity: .35 })); g.add(wire);
+    const orbs = [...Array(9)].map((_, i) => { const o = new T.Mesh(new T.SphereGeometry(.28, 12, 8), new T.MeshBasicMaterial({ color: i % 3 ? 0xf1e9dc : ACC })); g.add(o); return o; });
+    return { g, update(t, a) { r1.rotation.x = t * .25; r1.rotation.y = t * .4 * (1 + a); r2.rotation.y = -t * .2; r2.rotation.x = 1.2 + Math.sin(t * .3) * .2; gem.rotation.y = t * .35; gem.rotation.x = t * .2; wire.rotation.y = -t * .2; orbs.forEach((o, i) => { const k = t * (.4 + i * .05) + i * .7; o.position.set(Math.cos(k) * (5.4 + i % 3), Math.sin(k * 1.3) * 3, Math.sin(k) * (5.4 + i % 3)); }); } };
+  },
+  phone(sc) {
+    const tex = canvasTex(512, 1024, (g, w, h) => {
+      g.fillStyle = '#10141a'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#f1e9dc'; g.font = `24px ${SANS}`; g.fillText('9:41', 40, 46);
+      g.fillStyle = ACC; g.beginPath(); g.arc(64, 118, 24, 0, 7); g.fill(); g.fillStyle = '#10141a'; g.font = `600 22px ${SANS}`; g.textAlign = 'center'; g.fillText('AI', 64, 126); g.textAlign = 'left';
+      g.fillStyle = '#f1e9dc'; g.font = `600 30px ${SANS}`; g.fillText(sc.name || 'Assistant', 104, 114); g.fillStyle = '#8fbf8a'; g.font = `20px ${SANS}`; g.fillText('● online · powered by Groq', 104, 142);
+      g.fillStyle = 'rgba(241,233,220,.12)'; g.fillRect(0, 172, w, 2);
+      const wrap = (txt, max) => { const out = []; let line = ''; for (const wd of txt.split(' ')) { const t = line ? line + ' ' + wd : wd; if (g.measureText(t).width > max && line) { out.push(line); line = wd; } else line = t; } out.push(line); return out; };
+      let y = 210; g.font = `24px ${SANS}`;
+      [['u', 'Any music events this weekend?'], ['b', 'Yes: Music night on Saturday 18 Dec in the main hall, 7 pm. 12 seats are left.'], ['u', 'Can I bring a friend?'], ['b', 'You can book up to 2 tickets as an attendee. Want me to open the booking page?']].forEach(([who, txt]) => {
+        const L = wrap(txt, 330), bh = L.length * 32 + 30, bw = Math.max(...L.map(l => g.measureText(l).width)) + 40, x = who === 'u' ? w - 32 - bw : 32;
+        rr(g, x, y, bw, bh, 22); g.fillStyle = who === 'u' ? ACC : 'rgba(241,233,220,.1)'; g.fill();
+        g.fillStyle = who === 'u' ? '#10141a' : '#f1e9dc'; L.forEach((l, k) => g.fillText(l, x + 20, y + 40 + k * 32)); y += bh + 22;
+      });
+      [0, 1, 2].forEach(k => { g.fillStyle = `rgba(241,233,220,${.3 + k * .2})`; g.beginPath(); g.arc(60 + k * 22, y + 20, 7, 0, 7); g.fill(); });
+      rr(g, 28, 924, 456, 64, 32); g.fillStyle = 'rgba(241,233,220,.08)'; g.fill(); g.fillStyle = '#8a857a'; g.font = `22px ${SANS}`; g.fillText('Ask about an event…', 58, 964);
+      g.fillStyle = ACC; g.beginPath(); g.arc(446, 956, 22, 0, 7); g.fill();
+    });
+    const g = new T.Group(), d = device(6.4, 12.8, .5, .9, tex); g.add(d);
+    return { g, update(t) { d.rotation.y = Math.sin(t * .4) * .18; d.rotation.z = Math.sin(t * .3) * .04; } };
+  },
+  browser(sc) {
+    const tex = canvasTex(1024, 640, (g, w, h) => {
+      g.fillStyle = '#f5f1ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#e6dfd3'; g.fillRect(0, 0, w, 54);
+      ['#e6826b', '#e9c46a', '#8cb37a'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(28 + i * 24, 27, 7, 0, 7); g.fill(); });
+      rr(g, 110, 14, 480, 26, 13); g.fillStyle = '#f5f1ea'; g.fill(); g.fillStyle = '#7a6a5a'; g.font = `16px ${SANS}`; g.fillText('localhost/eventify/events', 128, 32);
+      g.fillStyle = '#1c2230'; g.font = `600 30px ${SANS}`; g.fillText(sc.name || 'Eventify', 48, 108);
+      g.fillStyle = '#5a6070'; g.font = `18px ${SANS}`; g.textAlign = 'right'; g.fillText('Events     My bookings     Organizer', 976, 106); g.textAlign = 'left';
+      g.fillStyle = '#1c2230'; g.font = `52px ${SERIF}`; g.fillText('Find your next event.', 48, 196);
+      rr(g, 48, 222, 560, 48, 24); g.fillStyle = '#fff'; g.fill(); g.fillStyle = '#9a9488'; g.font = `18px ${SANS}`; g.fillText('Search events, venues, dates', 74, 252);
+      const ev = [['12', 'DEC', 'Tech meetup', 'Room 3 · 40 seats left', '#3d556b'], ['18', 'DEC', 'Music night', 'Main hall · 12 seats left', '#c96f57'], ['21', 'DEC', 'Hack day', 'Lab B · Full', '#5a7a5a']];
+      ev.forEach(([d, m, t, sub, c], i) => {
+        const x = 48 + i * 312, y = 300; rr(g, x, y, 292, 250, 16); g.fillStyle = '#fff'; g.fill();
+        g.save(); rr(g, x, y, 292, 120, 16); g.clip(); g.fillStyle = c; g.fillRect(x, y, 292, 120); g.fillStyle = 'rgba(255,255,255,.15)'; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(x + 230 - k * 40, y + 120, 60 + k * 20, 0, 7); g.fill(); } g.restore();
+        rr(g, x + 16, y + 16, 60, 64, 10); g.fillStyle = '#fff'; g.fill(); g.fillStyle = '#1c2230'; g.font = `600 28px ${SANS}`; g.textAlign = 'center'; g.fillText(d, x + 46, y + 50); g.font = `14px ${SANS}`; g.fillText(m, x + 46, y + 70); g.textAlign = 'left';
+        g.fillStyle = '#1c2230'; g.font = `600 24px ${SANS}`; g.fillText(t, x + 20, y + 160); g.fillStyle = '#7a7468'; g.font = `17px ${SANS}`; g.fillText(sub, x + 20, y + 188);
+        rr(g, x + 20, y + 204, 110, 34, 17); g.fillStyle = i === 2 ? '#d8d2c6' : '#d9694e'; g.fill(); g.fillStyle = '#fff'; g.font = `600 16px ${SANS}`; g.fillText(i === 2 ? 'Waitlist' : 'Book', x + (i === 2 ? 44 : 56), y + 227);
+      });
+      rr(g, 800, 572, 176, 48, 24); g.fillStyle = '#1c2230'; g.fill(); g.fillStyle = '#fff'; g.font = `600 17px ${SANS}`; g.fillText('Ask Eventify', 836, 602);
+      g.fillStyle = ACC; g.beginPath(); g.arc(818, 596, 7, 0, 7); g.fill();
+      g.fillStyle = '#9a9488'; g.font = `13px ${SANS}`; g.fillText('Illustrative mock-up', 48, 620);
+    });
+    const g = new T.Group(), d = device(17, 10.6, .45, .6, tex); g.add(d);
+    const stand = new T.Mesh(new T.CylinderGeometry(.25, .25, 4.5, 8), body()); stand.position.set(0, -7.4, -.4); g.add(stand);
+    const foot = new T.Mesh(new T.CylinderGeometry(2.6, 2.8, .3, 32), body()); foot.position.set(0, -9.6, -.4); g.add(foot);
+    return { g, update(t) { d.rotation.y = Math.sin(t * .35) * .08; } };
+  },
+  poster(sc) {
+    const tex = canvasTex(640, 960, (g, w, h) => {
+      const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0c1020'); bg.addColorStop(1, '#1c1430'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(241,233,220,${Math.random() * .5})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+      const cx = 400, cy = 470, R = 150, V = []; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, b = (i % 2 ? .5 : -.5); V.push([cx + Math.cos(a) * R * (1 - Math.abs(b) * .5), cy + Math.sin(a) * R * .9 + b * 90]); }
+      g.strokeStyle = 'rgba(242,137,107,.85)'; g.lineWidth = 2; V.forEach((p, i) => V.forEach((q, j) => { if (j > i && (j - i <= 2 || j - i >= 10)) { g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); } }));
+      g.strokeStyle = 'rgba(241,233,220,.35)'; g.beginPath(); g.ellipse(cx, cy, 230, 70, -.3, 0, 7); g.stroke();
+      g.fillStyle = '#f1e9dc'; g.font = `76px ${SERIF}`; (sc.name || 'Portfolio').split(' ').forEach((wd, i) => g.fillText(wd, 44, 120 + i * 80));
+      g.fillStyle = '#a9a395'; g.font = `24px ${SANS}`; g.fillText('Particles · parallax · 3D tilt', 44, 860); g.fillText('Built with Three.js', 44, 898);
+    });
+    const g = new T.Group(), inn = new T.Group(), p = new T.Mesh(new T.BoxGeometry(8.4, 12.4, .2), body(0x222833)); p.position.z = -.12; inn.add(p); g.add(inn);
+    const f = new T.Mesh(new T.PlaneGeometry(8, 12), basic(tex)); inn.add(f);
+    const tick = new T.Mesh(new T.BoxGeometry(5, 2, .08), new T.MeshStandardMaterial({ color: 0xf2896b, roughness: .6 })); tick.position.set(5.6, -4.5, 1.6); g.add(tick);
+    const tick2 = tick.clone(); tick2.material = new T.MeshStandardMaterial({ color: 0xf1e9dc, roughness: .6 }); tick2.position.set(-5.4, -2.5, 1.2); g.add(tick2);
+    return { g, update(t) { inn.rotation.y = Math.sin(t * .3) * .12; tick.rotation.set(Math.sin(t * .7) * .4, t * .6, .3); tick2.rotation.set(.5, -t * .5, Math.sin(t * .5) * .3); } };
+  },
+  dash(sc) {
+    const tex = canvasTex(1024, 640, (g, w, h) => {
+      g.fillStyle = '#0e1318'; g.fillRect(0, 0, w, h); g.fillStyle = '#151c24'; g.fillRect(0, 0, 220, h); g.fillRect(220, 0, w, 50);
+      g.font = `17px ${SANS}`; ['app', 'bootstrap', 'config', 'database', 'public', 'resources', 'routes', '   web.php', 'storage', 'tests', 'artisan', 'composer.json'].forEach((f, i) => { g.fillStyle = f.includes('web') ? ACC : '#8a909a'; g.fillText((f.startsWith(' ') ? '' : (f.includes('.') || f === 'artisan' ? '  ' : '▸ ')) + f, 22, 50 + i * 34); });
+      rr(g, 232, 10, 150, 32, 6); g.fillStyle = '#0e1318'; g.fill(); g.fillStyle = '#f1e9dc'; g.font = `16px ${SANS}`; g.fillText(sc.name || 'web.php', 248, 32);
+      const code = [[['#c792ea', '<?php']], [], [['#c792ea', 'use '], ['#f1e9dc', 'Illuminate\\Support\\Facades\\Route;']], [], [['#82aaff', 'Route'], ['#f1e9dc', '::'], ['#ffcb6b', 'get'], ['#f1e9dc', '('], ['#c3e88d', "'/'"], ['#f1e9dc', ', '], ['#c792ea', 'function'], ['#f1e9dc', ' () {']], [['#c792ea', '    return '], ['#ffcb6b', 'view'], ['#f1e9dc', '('], ['#c3e88d', "'welcome'"], ['#f1e9dc', ');']], [['#f1e9dc', '});']], [], [['#676e95', '// php artisan migrate']], [['#676e95', '// php artisan test']]];
+      g.font = `20px "SFMono-Regular",Menlo,Consolas,monospace`;
+      code.forEach((ln, i) => { g.fillStyle = '#4a5260'; g.fillText(String(i + 1).padStart(2, ' '), 244, 96 + i * 34); let x = 290; ln.forEach(([c, t]) => { g.fillStyle = c; g.fillText(t, x, 96 + i * 34); x += g.measureText(t).width; }); });
+      g.fillStyle = '#151c24'; g.fillRect(220, 470, w, 170); g.fillStyle = '#8fbf8a'; g.font = `18px "SFMono-Regular",Menlo,Consolas,monospace`;
+      g.fillText('$ php artisan serve', 244, 506); g.fillStyle = '#a9a395'; g.fillText('  Server running on [http://127.0.0.1:8000]', 244, 538); g.fillStyle = '#8fbf8a'; g.fillText('$ npm run dev', 244, 576); g.fillStyle = '#a9a395'; g.fillText('  VITE ready', 244, 608);
+    });
+    const g = new T.Group(), d = device(16, 10, .4, .5, tex); d.position.set(0, 2.5, -3); g.add(d);
+    const plate = new T.Mesh(new T.BoxGeometry(14, .35, 5), body()); plate.position.set(0, -4.5, 1.5); g.add(plate);
+    const bars = [...Array(7)].map((_, i) => { const m = new T.Mesh(new T.BoxGeometry(1.2, 1, 1.2).translate(0, .5, 0), new T.MeshStandardMaterial({ color: i === 5 ? 0xf2896b : 0xd9d1c4, roughness: .4, metalness: .2, emissive: i === 5 ? 0x5a2010 : 0 })); m.position.set(-5.4 + i * 1.8, -4.3, 1.5); g.add(m); return m; });
+    const hs = [2.2, 3.4, 2.8, 4.6, 3.9, 6.2, 4.4]; let grow = 0;
+    return { g, update(t, a, dt) { grow = lerp(grow, a, 1 - Math.exp(-dt * 2.2)); bars.forEach((b, i) => b.scale.y = .15 + hs[i] * ease(clamp(grow * 1.4 - i * .06, 0, 1)) * (1 + .05 * Math.sin(t * 2 + i))); } };
+  },
+  blocks(sc) {
+    const g = new T.Group(), labels = sc.labels || ['Sketch', 'Build', 'Test'];
+    const mats = [new T.MeshBasicMaterial({ color: 0xf1e9dc, wireframe: true }), new T.MeshStandardMaterial({ color: 0xd9d1c4, roughness: .5, flatShading: true }), new T.MeshStandardMaterial({ color: 0xf2896b, roughness: .3, emissive: 0x6a2614 })];
+    const cubes = labels.map((l, i) => {
+      const c = new T.Mesh(i === 2 ? new T.IcosahedronGeometry(2.1, 0) : new T.BoxGeometry(3.2, 3.2, 3.2), mats[i]); c.position.set((i - 1) * 6.5, 0, 0); g.add(c);
+      const tag = new T.Mesh(new T.PlaneGeometry(4, 1), new T.MeshBasicMaterial({ map: canvasTex(256, 64, (x, w, h) => { x.fillStyle = '#f1e9dc'; x.font = `600 34px ${SANS}`; x.textAlign = 'center'; x.fillText(l, w / 2, 44); }), transparent: true, depthWrite: false, toneMapped: false }));
+      tag.position.set((i - 1) * 6.5, -3.6, 0); g.add(tag); return c;
+    });
+    const link = new T.Mesh(new T.CylinderGeometry(.05, .05, 13, 6).rotateZ(Math.PI / 2), new T.MeshBasicMaterial({ color: 0xf2896b, transparent: true, opacity: .6 })); g.add(link);
+    return { g, update(t) { cubes.forEach((c, i) => { c.rotation.set(t * (.3 + i * .1), t * (.4 - i * .05), 0); c.position.y = Math.sin(t * .9 + i * 1.3) * .6; }); } };
+  },
+  beacon() {
+    const g = new T.Group();
+    const col = new T.Mesh(new T.CylinderGeometry(.6, 1.1, 14, 8), new T.MeshStandardMaterial({ color: 0x2a2a33, flatShading: true, roughness: .7 })); col.position.y = -4; g.add(col);
+    const orb = new T.Mesh(new T.SphereGeometry(1.7, 32, 16), new T.MeshBasicMaterial({ color: 0xffb08f, toneMapped: false })); orb.position.y = 4; g.add(orb);
+    const halo = new T.Mesh(new T.SphereGeometry(3.2, 32, 16), new T.MeshBasicMaterial({ color: ACC, transparent: true, opacity: .18, blending: T.AdditiveBlending, depthWrite: false })); halo.position.y = 4; g.add(halo);
+    const beam = new T.Mesh(new T.CylinderGeometry(1.2, 7, 260, 32, 1, true), new T.MeshBasicMaterial({ color: ACC, transparent: true, opacity: .07, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); beam.position.y = 134; g.add(beam);
+    const rings = [0, 1, 2].map(() => { const r = new T.Mesh(new T.RingGeometry(1, 1.15, 64), new T.MeshBasicMaterial({ color: ACC, transparent: true, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending })); r.rotation.x = -Math.PI / 2; r.position.y = -7.7; g.add(r); return r; });
+    const env = new T.Group(); { const b = new T.Mesh(new T.BoxGeometry(3.6, 2.4, .1), new T.MeshStandardMaterial({ color: 0xf1e9dc, roughness: .6 })); env.add(b); const f = new T.Mesh(new T.ConeGeometry(1.95, 1.2, 4, 1).rotateX(Math.PI / 2).rotateZ(Math.PI / 4), new T.MeshStandardMaterial({ color: 0xe0d6c6, roughness: .6, flatShading: true })); f.scale.set(1.3, .1, .9); f.position.set(0, .55, .06); env.add(f); } g.add(env);
+    return { g, update(t) { const p = 1 + .08 * Math.sin(t * 2.4); halo.scale.setScalar(p); rings.forEach((r, i) => { const k = (t * .35 + i / 3) % 1; r.scale.setScalar(1 + k * 14); r.material.opacity = (1 - k) * .5; }); env.position.set(Math.cos(t * .6) * 6, 4 + Math.sin(t * 1.2) * 1.2, Math.sin(t * .6) * 6); env.rotation.y = -t * .6 + Math.PI / 2; } };
+  }
+};
+
+/* where each object stands, and where the camera looks from */
+const E = SCENES.map((_, i) => { const x = -195 + i * 65, z = path(x); return V3(x, Math.max(H(x, z), WATER) + 8, z); });
+const OBJ = [];
+function poseFor(i) {
+  const e = E[i], s = i % 2 ? 1 : -1, a = innerWidth / innerHeight, far = a < .8 ? 44 : 34;
+  const p = V3(e.x - far * .82, e.y + 5, e.z + far * .58 * s); p.y = Math.max(p.y, H(p.x, p.z) + 5, WATER + 4);
+  const dir = e.clone().sub(p).normalize(), right = V3().crossVectors(dir, V3(0, 1, 0)).normalize();
+  const t = e.clone().add(V3(0, a < .8 ? -6.5 : -4.5, 0)).addScaledVector(right, a > 1.1 ? -9 : 0);
+  return { p, t, face: p };
+}
+
+/* ---------- camera ---------- */
+const view = { yaw: 0, pitch: 0, yawT: 0, pitchT: 0, down: false, tg: V3(), fov: 48 };
+const fly = { from: { p: V3(), t: V3() }, to: { p: V3(), t: V3() }, k: 1, dur: 3.6, pre: true };
+const lookFrom = { ...LOOK[0] }, lookTo = { ...LOOK[0] }; let lookK = 1;
+function setLook(i) { for (const k in look) lookFrom[k] = look[k] && look[k].clone ? look[k].clone() : look[k]; Object.assign(lookTo, LOOK[i]); lookK = REDUCED ? 1 : 0; }
+function applyLook(dt) {
+  if (lookK < 1) lookK = Math.min(1, lookK + dt / 3.4); const k = ease(lookK);
+  for (const key of ['top', 'hor', 'sun']) look[key].copy(lookFrom[key]).lerp(lookTo[key], k);
+  for (const key of ['el', 'sunI', 'hemi', 'stars', 'fly', 'far']) look[key] = lerp(lookFrom[key], lookTo[key], k);
+  const az = -.35; sunDir.set(Math.cos(look.el) * Math.cos(az), Math.sin(look.el), Math.cos(look.el) * Math.sin(az));
+  sky.material.uniforms.night.value = look.stars;
+  scene.fog.color.copy(look.hor); scene.fog.far = look.far; scene.fog.near = look.far * .1;
+  hemi.color.copy(look.top).lerp(look.sun, .5); hemi.groundColor.copy(look.hor).multiplyScalar(.35); hemi.intensity = look.hemi;
+  sunL.color.copy(look.sun); sunL.intensity = look.sunI; sunL.position.copy(camera.position).addScaledVector(sunDir, 300); sunL.target.position.copy(camera.position);
+  stars.material.opacity = look.stars; motes.pts.material.opacity = .25 + look.fly * .75; motes.pts.material.color.copy(look.sun).lerp(new T.Color(0xffc070), look.fly);
+  water.material.color.copy(look.hor).lerp(look.top, .5).multiplyScalar(.45);
+}
+const _o = V3(), _q = new T.Quaternion();
+function placeCamera(t, dt) {
+  let p, tg;
+  if (fly.pre) { const a = t * .035; p = V3(Math.cos(a) * 300 - 40, 150, Math.sin(a) * 300); tg = V3(0, 10, 0); fly.to.p.copy(p); fly.to.t.copy(tg); }
+  else {
+    if (fly.k < 1) fly.k = Math.min(1, fly.k + dt / fly.dur);
+    const k = ease(fly.k), dist = fly.from.p.distanceTo(fly.to.p);
+    p = V3().lerpVectors(fly.from.p, fly.to.p, k); p.y += Math.sin(Math.PI * k) * Math.min(45, dist * .3);
+    tg = V3().lerpVectors(fly.from.t, fly.to.t, ease(clamp(fly.k * 1.15, 0, 1)));
+  }
+  view.yaw = lerp(view.yaw, view.yawT, 1 - Math.exp(-dt * 4)); view.pitch = lerp(view.pitch, view.pitchT, 1 - Math.exp(-dt * 4));
+  if (!view.down) { view.yawT *= Math.exp(-dt * .35); view.pitchT *= Math.exp(-dt * .35); }
+  _o.copy(p).sub(tg); _o.applyQuaternion(_q.setFromAxisAngle(V3(0, 1, 0), view.yaw)); _o.y += view.pitch * 30;
+  camera.position.copy(tg).add(_o); camera.position.x += Math.sin(t * .21) * 1.2 * (REDUCED ? 0 : 1); camera.position.y += Math.sin(t * .17) * .7 * (REDUCED ? 0 : 1);
+  camera.position.y = Math.max(camera.position.y, H(camera.position.x, camera.position.z) + 3, WATER + 2);
+  view.tg.copy(tg); camera.lookAt(tg); sky.position.copy(camera.position); stars.position.copy(camera.position);
+}
+
+/* ---------- captions and scenes ---------- */
+$('#cap').innerHTML = `<p id="line" aria-live="polite"></p><p id="small"></p><div id="extra"></div><div id="pips" aria-hidden="true"></div>
+  <div id="nav"><button id="back" type="button" aria-label="Previous" disabled>&#8249;</button><div id="ticks"></div><span id="hint"></span></div>`;
+$('#ticks').innerHTML = SCENES.map((s, i) => `<button type="button" aria-label="Scene ${i + 1}: ${esc(s.loc)}"></button>`).join('');
+const ST = { i: -1, beat: 0, live: false, dir: 1 };
+const TOTAL = SCENES.reduce((n, s) => n + s.beats.length, 0), BEFORE = SCENES.map((_, i) => SCENES.slice(0, i).reduce((n, s) => n + s.beats.length, 0));
+const elLine = $('#line'), elSmall = $('#small'), elExtra = $('#extra');
+let tok = 0;
+function showLine(text) {
+  elLine.classList.remove('out'); const words = esc(text).split(' ');
+  elLine.innerHTML = words.map((w, i) => `<span class="w" style="transition-delay:${(i * .08).toFixed(2)}s">${w}${i < words.length - 1 ? ' ' : ''}</span>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => elLine.querySelectorAll('.w').forEach(e => e.classList.add('on'))));
+}
+function extraFor(sc, last) {
+  if (!last) return '';
+  if (sc.contact) return sc.contact.links.map(([t, h]) => `<a class="go" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('') + `<span class="mail">${esc(sc.contact.email)}</span>`;
+  return (sc.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('') + (sc.link ? `<a class="go" href="${esc(sc.link)}" target="_blank" rel="noopener">View project</a>` : '');
+}
+function setBeat(b, delay, sound) {
+  const sc = SCENES[ST.i], bt = sc.beats[b], t = ++tok; ST.beat = b;
+  elLine.classList.add('out'); elSmall.classList.remove('on'); elExtra.classList.remove('on');
+  $('#pips').innerHTML = sc.beats.length > 1 ? sc.beats.map((_, i) => `<i class="${i === b ? 'on' : ''}"></i>`).join('') : '';
+  if (sound) AU.chime(ST.i + b * 2);
+  setTimeout(() => {
+    if (t !== tok) return; elSmall.textContent = ''; elExtra.innerHTML = ''; showLine(bt.h);
+    setTimeout(() => {
+      if (t !== tok) return; elSmall.textContent = bt.p; elSmall.classList.add('on');
+      const ex = extraFor(sc, b === sc.beats.length - 1); if (ex) { elExtra.innerHTML = ex; setTimeout(() => t === tok && elExtra.classList.add('on'), 450); }
+    }, bt.h.split(' ').length * 80 + 450);
+  }, delay == null ? 480 : delay);
+}
+function setLoc(txt) { const l = $('#loc'); l.style.opacity = 0; setTimeout(() => { l.textContent = txt; l.style.opacity = .8; }, 450); }
+function go(i, opts) {
+  if (i < 0 || i >= SCENES.length || i === ST.i) return;
+  const sc = SCENES[i], first = ST.i < 0;
+  fly.from.p.copy(camera.position); fly.from.t.copy(view.tg); fly.pre = false; view.yaw = view.yawT = view.pitch = view.pitchT = 0;
+  const P = poseFor(i); fly.to.p.copy(P.p); fly.to.t.copy(P.t); fly.k = REDUCED ? 1 : 0; fly.dur = first ? 5 : 3.6;
+  ST.i = i; setLook(i);
+  setBeat(opts && opts.last ? sc.beats.length - 1 : 0, first ? 2600 : 1500);
+  if (!first) AU.whoosh(); AU.chord(i); setTimeout(() => { if (ST.i === i) { AU.chime(i); if (sc.art === 'beacon') AU.sparkle(); } }, first ? 2400 : 1600);
+  $('#year').textContent = sc.year; setLoc(sc.loc); $('#count').textContent = `${i + 1} / ${SCENES.length}`; $('#back').disabled = i === 0;
+  [...$('#ticks').children].forEach((b, j) => { b.classList.toggle('cur', j === i); b.classList.toggle('done', j < i); });
+  const hint = $('#hint'); hint.textContent = MOBILE ? 'Tap to continue · drag to look' : 'Click or press space · drag to look around'; hint.classList.toggle('on', i === 0);
+}
+function next() { ST.dir = 1; const sc = SCENES[ST.i]; if (ST.beat < sc.beats.length - 1) setBeat(ST.beat + 1, null, true); else go(ST.i + 1); }
+function prev() { ST.dir = -1; if (ST.beat > 0) setBeat(ST.beat - 1, null, true); else if (ST.i > 0) go(ST.i - 1, { last: true }); }
+
+/* ---------- input ---------- */
+const isUI = t => !!(t.closest && t.closest('#nav,#extra,#title,#tr'));
+const p0 = { id: null, x: 0, y: 0, lx: 0, ly: 0, t: 0, moved: false };
+addEventListener('pointerdown', e => { if (!ST.live || isUI(e.target)) return; Object.assign(p0, { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), moved: false }); view.down = true; });
+addEventListener('pointermove', e => {
+  if (p0.id !== e.pointerId) return; const dx = e.clientX - p0.lx, dy = e.clientY - p0.ly; p0.lx = e.clientX; p0.ly = e.clientY;
+  if (Math.hypot(e.clientX - p0.x, e.clientY - p0.y) > 10) p0.moved = true;
+  if (p0.moved) { view.yawT = clamp(view.yawT - dx * .005, -1.3, 1.3); view.pitchT = clamp(view.pitchT + dy * .003, -.25, .5); }
+});
+const up = e => {
+  if (p0.id !== e.pointerId) return; p0.id = null; view.down = false; if (e.type === 'pointercancel') return;
+  const dx = e.clientX - p0.x, dy = e.clientY - p0.y, dur = performance.now() - p0.t;
+  if (!p0.moved && dur < 700) next();
+  else if (dur < 320 && Math.abs(dx) > 80 && Math.abs(dx) > 1.5 * Math.abs(dy)) { view.yawT = 0; dx < 0 ? next() : prev(); }
+};
+addEventListener('pointerup', up); addEventListener('pointercancel', up);
+addEventListener('keydown', e => {
+  if (!ST.live) { if ((e.key === 'Enter' || e.key === ' ') && !$('#begin').disabled) { e.preventDefault(); $('#begin').click(); } return; }
+  if (e.key === 'm' || e.key === 'M') { $('#mute').click(); return; }
+  if (e.target.closest && e.target.closest('a,button') && (e.key === ' ' || e.key === 'Enter')) return;
+  if (['ArrowRight', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+});
+document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('.go,#ticks button,#back,#mute,#begin:not(:disabled)')) AU.tick(); });
+$('#back').addEventListener('click', prev);
+$('#mute').addEventListener('click', () => { AU.mute(!AU.muted); $('#mute').classList.toggle('off', AU.muted); });
+[...$('#ticks').children].forEach((b, j) => b.addEventListener('click', () => go(j)));
+document.addEventListener('visibilitychange', () => AU.suspend(document.hidden));
+
+/* ---------- frame ---------- */
+let last = performance.now(), clock = 0, active = -1;
+function resize() { if (!GL) return; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; view.fov = camera.fov = camera.aspect < .8 ? 58 : 48; camera.updateProjectionMatrix(); if (ST.i >= 0 && fly.k >= 1) { const P = poseFor(ST.i); fly.to.p.copy(P.p); fly.to.t.copy(P.t); } }
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min((now - last) / 1000, .05); last = now; if (document.hidden) return;
+  clock += dt; const t = REDUCED ? 0 : clock;
+  placeCamera(clock, dt); applyLook(dt);
+  OBJ.forEach((o, i) => { const a = i === ST.i ? 1 : 0; o.g.position.y = E[i].y + Math.sin(t * .8 + i) * .6; o.update(t, a, dt); });
+  if (ST.i >= 0) { const e = E[ST.i]; glow.position.set(e.x, e.y + 2, e.z + 2); glow.intensity = lerp(glow.intensity, 1.2 + look.stars * 2, .05); }
+  const m = motes, arr = m.p; for (let i = 0; i < m.base.length; i++) { const b = m.base[i]; arr[i * 3] = b[0] + Math.sin(t * .3 + b[3]) * 3; arr[i * 3 + 1] = b[1] + Math.sin(t * .6 + b[3] * 2) * 1.5; arr[i * 3 + 2] = b[2] + Math.cos(t * .25 + b[3]) * 3; }
+  m.pts.geometry.attributes.position.needsUpdate = true;
+  renderer.render(scene, camera);
+}
+
+/* ---------- loading, honestly reported ---------- */
+const nf = () => new Promise(r => requestAnimationFrame(() => r()));
+(async () => {
+  const bar = $('#bar'), name = $('#stepName'), pct = $('#stepPct'), begin = $('#begin');
+  const ready = () => { begin.disabled = false; };
+  begin.addEventListener('click', () => {
+    if (ST.live) return; ST.live = true; AU.init(); AU.boom();
+    $('#title').classList.add('gone'); $('#hud').classList.add('on'); go(0);
+    setTimeout(() => { $('#title').hidden = true; }, 1500);
+  });
+  if (!GL) { name.textContent = 'No 3D here, captions only'; pct.textContent = ''; bar.style.width = '100%'; ready(); return; }
+  const steps = [
+    ['Raising the mountains', () => { water = buildTerrain(); }],
+    ['Planting the forest', () => buildTrees()],
+    ['Setting the type', () => Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 2500))])],
+    ['Building the exhibits', () => SCENES.forEach((sc, i) => { const o = ART[sc.art](sc); o.g.position.copy(E[i]); const P = poseFor(i); o.g.lookAt(P.p.x, E[i].y, P.p.z); scene.add(o.g); OBJ.push(o); })],
+    ['Lighting the sky', () => { resize(); applyLook(1); placeCamera(0, 0); renderer.compile(scene, camera); }]
+  ];
+  try {
+    for (let i = 0; i < steps.length; i++) { name.textContent = steps[i][0]; await nf(); await nf(); await steps[i][1](); const p = Math.round((i + 1) / steps.length * 100); bar.style.width = p + '%'; pct.textContent = p + '%'; }
+  } catch (err) { console.error(err); name.textContent = 'The 3D scene could not be built'; pct.textContent = ''; ready(); return; }
+  name.textContent = 'Ready. Best with sound on.'; ready();
+  addEventListener('resize', resize); requestAnimationFrame(frame);
+})();
+}
+</script>
 </body>
 </html>
